@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fibonacci Saver // Ahorro Progresivo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="decoracion-burbujas" aria-hidden="true"></div>
+        <div class="contenedor-header">
+            
+            <h1>Fibonacci Saver <span class="text-gradient">Ahorro Inteligente</span></h1>
+            <p class="subtitulo">Aceleración y optimización de capital mediante la Proporción Áurea</p>
+            <p class="autor">Ahorra mas rapido para tu futuro</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="tarjeta" id="contexto">
+            <h2><span class="icon"></span> Contexto del Problema Real</h2>
+            <div class="grid-dos-columnas">
+                <div>
+                    <p>En las finanzas personales, el ahorro lineal clásico (guardar siempre la misma cantidad fija) suele volverse monótono o insuficiente para alcanzar metas de alto impacto a corto plazo. La solución óptima a este desafío de acumulación radica en la <strong>Proporción Áurea y la Serie de Fibonacci</strong>.</p>
+                    <p>Al aplicar un modelo de ahorro basado en esta secuencia, <strong>cada semana depositas la suma de lo que ahorraste en las dos semanas anteriores</strong>, multiplicado por un factor base. Gracias a la tasa de crecimiento orgánico de Fibonacci, el sistema genera una aceleración de capital exponencial moderada al principio y sumamente retadora al final, consolidando un hábito financiero inquebrantable.</p>
+                </div>
+                <div class="tabla-contenedor">
+                    <h3>Escala de Proyección Base ($1.00)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Semana</th>
+                                <th>Factor</th>
+                                <th>Monto</th>
+                                <th>Total Acumulado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Semana 1</td><td>F(1) = 1</td><td>Bs. 1.00</td><td class="txt-verde">Bs. 1.00</td></tr>
+                            <tr><td>Semana 2</td><td>F(2) = 1</td><td>Bs. 1.00</td><td class="txt-verde">Bs. 2.00</td></tr>
+                            <tr><td>Semana 3</td><td>F(3) = 2</td><td>Bs. 2.00</td><td class="txt-verde">Bs. 4.00</td></tr>
+                            <tr><td>Semana 4</td><td>F(4) = 3</td><td>Bs. 3.00</td><td class="txt-verde">Bs. 7.00</td></tr>
+                            <tr><td>Semana 5</td><td>F(5) = 5</td><td>Bs. 5.00</td><td class="txt-verde">Bs. 12.00</td></tr>
+                            <tr><td>Semana 6</td><td>F(6) = 8</td><td>Bs. 8.00</td><td class="txt-verde">Bs. 20.00</td></tr>
+                            <tr><td>Semana 7</td><td>F(7) = 13</td><td>Bs. 13.00</td><td class="txt-verde">Bs. 33.00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta" id="algoritmo">
+            <h2><span class="icon">🧮</span> Explicación del Algoritmo</h2>
+            <p>El motor matemático calcula la proyección de depósitos sumando de forma iterativa los dos estados financieros anteriores. El sistema arranca con un multiplicador inicial en las semanas 1 y 2:</p>
+            
+            <div class="secuencia-visual">
+                <span class="nodo animate">1</span><span class="op">+</span>
+                <span class="nodo animate">1</span><span class="op">→</span>
+                <span class="nodo">2</span><span class="op">→</span>
+                <span class="nodo">3</span><span class="op">→</span>
+                <span class="nodo">5</span><span class="op">→</span>
+                <span class="nodo">8</span><span class="op">→</span>
+                <span class="nodo">13</span><span class="op">→</span>
+                <span class="nodo highlight">21</span><span class="op">→</span>
+                <span class="puntos">...</span>
+            </div>
+            
+            <p>Para cumplir de forma estricta con las restricciones de ingeniería de software, el algoritmo utiliza <strong>tres variables numéricas independientes y escalares (a, b, c)</strong> para gestionar los flujos monetarios y una variable acumuladora, eliminando por completo el uso de vectores o arreglos en memoria.</p>
+        </section>
+
+        <section class="tarjeta" id="simulador">
+            <h2><span class="icon">📈</span> Simulador de Estrategia Financiera</h2>
+            <p class="desc-form">Ingresa los parámetros básicos de tu plan para proyectar la matriz de depósitos progresivos y el balance total acumulado.</p>
+
+            <form id="form-fibonacci" onsubmit="return false;" novalidate>
+                <div class="inputs-inline">
+                    <div class="grupo-input">
+                        <label for="base-dinero">Depósito Base Inicial (Bs.)</label>
+                        <input type="number" id="base-dinero" min="1" value="5" placeholder="Ej. 5">
+                    </div>
+                    <div class="grupo-input">
+                        <label for="niveles">Semanas de Duración (2 - 24)</label>
+                        <input type="number" id="niveles" min="2" max="24" value="10" placeholder="Ej. 10" required>
+                    </div>
+                </div>
+                <button type="button" id="btn-calcular">
+                    <span>⚡ Proyectar Plan de Ahorro</span>
+                </button>
+            </form>
+
+            <div id="resultado" class="resultado-box" aria-live="polite">
+                <div class="placeholder-texto">
+                    <span>🪙</span>
+                    <p>El plan financiero aparecerá aquí monetizado.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta" id="codigo">
+            <h2><span class="icon">💻</span> ¿Cómo funciona el código JavaScript?</h2>
+            <p>
+                La lógica matemática de control de capital se basa en un ciclo iterativo limpio. Cada línea está comentada técnicamente para la evaluación:
+            </p>
+
+            <div class="bloque-codigo">
+<pre><code><span class="com">// 1. Escuchamos el clic del botón de la interfaz de forma limpia</span>
+document.getElementById('btn-calcular').addEventListener('click', calcularFibonacci);
+
+function calcularFibonacci() {
+    <span class="com">// 2. Captura de datos desde el DOM</span>
+    var baseDinero = parseFloat(document.getElementById('base-dinero').value);
+    var niveles = parseInt(document.getElementById('niveles').value);
+    var divResultado = document.getElementById('resultado');
+
+    <span class="com">// 3. Validaciones de rango seguro</span>
+    if (isNaN(baseDinero) || baseDinero &lt;= 0 || isNaN(niveles) || niveles &lt; 2 || niveles &gt; 24) {
+        divResultado.innerHTML = "&lt;span class='error-msg'&gt;⚠ Por favor, ingresa valores válidos.&lt;/span&gt;";
+        return;
+    }
+
+    <span class="com">// 4. Inicialización de variables escalares puras (sin vectores)</span>
+    var a = 1; 
+    var b = 1;
+    var c;
+    var acumulado = 0;
+
+    <span class="com">// 5. Estructura HTML con clases CSS Grid</span>
+    var html = "&lt;h3&gt;Proyección de Ahorro Estructurado:&lt;/h3&gt;";
+    html = html + "&lt;div class='fib-grid'&gt;";
+
+    <span class="com">// 6. Ciclo iterativo eficiente (While de control de flujos)</span>
+    var i = 1;
+    while (i &lt;= niveles) {
+        var depositoSemana = a * baseDinero;
+        acumulado = acumulado + depositoSemana;
+
+        html = html +
+            "&lt;div class='fib-item'&gt;" +
+            "  &lt;span class='fib-nivel'&gt;Semana " + i + "&lt;/span&gt;" +
+            "  &lt;span class='fib-valor'&gt;$" + depositoSemana.toFixed(2) + "&lt;/span&gt;" +
+            "  &lt;span class='fib-flor'&gt;Total: $" + acumulado.toFixed(2) + "&lt;/span&gt;" +
+            "&lt;/div&gt;";
+
+        c = a + b;
+        a = b;
+        b = c;
+        i = i + 1;
+    }
+
+    html = html + "&lt;/div&gt;";
+    
+    <span class="com">// 7. Renderizado final en la interfaz</span>
+    divResultado.innerHTML = html;
+}</code></pre>
+            </div>
+
+            <div class="pasos-resumen">
+                <div class="paso"><span class="paso-num">1</span><div><strong>Escucha Activa:</strong><p>Vincula el botón al script sin ensuciar el HTML con atributos antiguos.</p></div></div>
+                <div class="paso"><span class="paso-num">2</span><div><strong>Lectura:</strong><p>Extrae la base monetaria y las semanas de reto desde el DOM.</p></div></div>
+                <div class="paso"><span class="paso-num">3</span><div><strong>Estrategia:</strong><p>Define <code>a=1</code> y <code>b=1</code> para arrancar la escala de Fibonacci.</p></div></div>
+                <div class="paso"><span class="paso-num">4</span><div><strong>Acumulación:</strong><p>Suma el acumulado paso a paso usando variables escalares puras.</p></div></div>
+                <div class="paso"><span class="paso-num">5</span><div><strong>Inyección Grid:</strong><p>Formatea con <code>toFixed(2)</code> y envuelve los datos en tarjetas asignadas a la rejilla responsiva.</p></div></div>
+            </div>
+        </section>
+
+        <section class="tarjeta" id="conclusion">
+            <h2><span class="icon"></span> Conclusión Financiera</h2>
+            <p>Este simulador computacional demuestra de manera práctica que las sucesiones matemáticas de convergencia orgánica tienen utilidades directas en la ingeniería económica y la automatización financiera.</p>
+            <p>Al programar este reto de ahorro utilizando exclusivamente estructuras de control iterativas y variables escalares puras, optimizamos el rendimiento de la aplicación en memoria, transformando una regla teórica matemática en una herramienta real de aceleración de capital.</p>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>Desafío Web — Fibonacci Saver </p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

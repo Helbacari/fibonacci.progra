@@ -1,0 +1,453 @@
+/* ==========================================================================
+   VARIABLES Y CONFIGURACIÓN GENERAL
+   ========================================================================== */
+:root {
+    --bg-principal: #050505;
+    --bg-tarjeta: #0d1117;
+    --bg-input: #161b22;
+    --color-texto: #c9d1d9;
+    --color-mutado: #8b949e;
+    --color-primario: #58a6ff; /* Azul brillante para resaltar */
+    --color-primario-hover: #064fbd;
+    --color-gradiente: linear-gradient(135deg, #56ab2f 0%, #a8ff78 100%); /* Verde código terminal */
+    --borde: rgba(240, 246, 252, 0.1);
+    --sombra: 0 10px 40px -10px rgba(0, 0, 0, 0.9);
+    --fuente-titulo: 'Space Grotesk', sans-serif;
+    --fuente-cuerpo: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* 1. Ruta de tu GIF. Reemplaza 'nombre-de-tu-gif.gif' por el archivo real */
+    background-image: linear-gradient(rgba(39, 41, 46, 0.85), rgba(49, 51, 58, 0.85)), url('https://media.tenor.com/QOHO6fjJHLAAAAAM/matrix-numbers.gif');
+    
+    /* 2. Propiedades para que cubra toda la pantalla y quede fijo */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* 3. Estilos base que ya tenías */
+    color: var(--color-texto);
+    font-family: var(--fuente-cuerpo);
+    line-height: 1.6;
+    padding-bottom: 60px;
+}
+
+/* ==========================================================================
+   DISEÑO DE CONTENEDORES (LAYOUT)
+   ========================================================================== */
+.contenedor {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.tarjeta {
+    background-color: var(--bg-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: var(--sombra);
+}
+
+.grid-dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .grid-dos-columnas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   HEADER (ENCABEZADO)
+   ========================================================================== */
+.encabezado {
+    position: relative;
+    text-align: center;
+    padding: 80px 20px 50px 20px;
+    overflow: hidden;
+}
+
+.decoracion-burbujas {
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, rgba(0,0,0,0) 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.contenedor-header {
+    position: relative;
+    z-index: 1;
+}
+
+.badge {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--color-primario);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.encabezado h1 {
+    font-family: var(--fuente-titulo);
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+.text-gradient {
+    background: var(--color-gradiente);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+}
+
+.subtitulo {
+    font-size: 1.2rem;
+    color: var(--color-mutado);
+    max-width: 600px;
+    margin: 0 auto 10px auto;
+}
+
+.autor {
+    font-size: 0.9rem;
+    color: var(--color-primario);
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   ELEMENTOS DE TEXTO INTERNOS
+   ========================================================================== */
+h2 {
+    font-family: var(--fuente-titulo);
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+p {
+    color: var(--color-mutado);
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+p strong {
+    color: var(--color-texto);
+}
+
+/* ==========================================================================
+   TABLAS MODERNAS
+   ========================================================================== */
+.tabla-contenedor {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+}
+
+.tabla-contenedor h3 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: var(--color-texto);
+}
+
+table {
+    width: 120%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--borde);
+}
+
+th {
+    color: var(--color-mutado);
+    font-weight: 500;
+}
+
+td {
+    color: var(--color-texto);
+}
+
+.txt-verde {
+    color: var(--color-primario);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   SECUENCIA VISUAL (ALGORITMO)
+   ========================================================================== */
+.secuencia-visual {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+    justify-content: center;
+}
+
+.nodo {
+    background-color: var(--bg-input);
+    border: 1px solid var(--borde);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+}
+
+.nodo.highlight {
+    background: var(--color-gradiente);
+    border: none;
+}
+
+.op, .puntos {
+    color: var(--color-primario);
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   FORMULARIOS SIMULADOR
+   ========================================================================== */
+.desc-form {
+    margin-bottom: 25px;
+}
+
+.inputs-inline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 500px) {
+    .inputs-inline {
+        grid-template-columns: 1fr;
+    }
+}
+
+.grupo-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-texto);
+}
+
+input[type="number"] {
+    background-color: var(--bg-input);
+    border: 1px solid var(--borde);
+    padding: 14px;
+    border-radius: 8px;
+    color: var(--color-texto);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+button {
+    width: 100%;
+    background: var(--color-gradiente);
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    color: white;
+    font-family: var(--fuente-titulo);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* ==========================================================================
+   RESULTADOS DEL SIMULADOR (Inyectados por JS)
+   ========================================================================== */
+.resultado-box {
+    margin-top: 30px;
+    border-top: 1px dashed var(--borde);
+    padding-top: 30px;
+}
+
+.placeholder-texto {
+    text-align: center;
+    color: var(--color-mutado);
+    padding: 20px;
+}
+
+.placeholder-texto span {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Clases para cuando el JS renderiza los resultados */
+.resultado-box h3 {
+    margin-bottom: 20px;
+    font-family: var(--fuente-titulo);
+}
+
+.fib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.fib-item {
+    background-color: rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--borde);
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.fib-nivel {
+    font-size: 0.85rem;
+    color: var(--color-mutado);
+    text-transform: uppercase;
+}
+
+.fib-valor {
+    font-size: 1.4rem;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    color: var(--color-primario);
+}
+
+.fib-flor {
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 5px;
+    margin-top: 5px;
+}
+
+.error-msg {
+    color: #ef4444;
+    font-weight: 600;
+    display: block;
+    text-align: center;
+}
+
+/* ==========================================================================
+   BLOQUES DE CÓDIGO Y PASOS
+   ========================================================================== */
+.bloque-codigo {
+    background-color: #05070c;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    border: 1px solid var(--borde);
+    margin: 20px 0;
+}
+
+code {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+}
+
+.com {
+    color: #4b5563;
+    font-style: italic;
+}
+
+.pasos-resumen {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.paso {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.paso-num {
+    background-color: var(--bg-input);
+    color: var(--color-primario);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    flex-shrink: 0;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.paso div strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--color-texto);
+}
+
+.paso div p {
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA (FOOTER)
+   ========================================================================== */
+.pie {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--color-mutado);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--borde);
+    margin-top: 60px;
+}
